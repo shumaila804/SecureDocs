@@ -1,7 +1,6 @@
 # SecureDocs - Secure Document Management System
 
 Project for *Secure Software Design & Development* (BS Cyber Security, 6th semester).
-The same application is built twice:
 
 | Build | URL | Purpose |
 |-------|-----|---------|
