@@ -1,0 +1,7 @@
+{% from "macros.html" import icon %}
+<div class="stats">
+<div class="stat {{ 'good' if st.chain_ok else 'bad' }}"><span>Audit chain</span><b>{{ 'Intact' if st.chain_ok else 'BROKEN' }}</b><span>{{ st.chain_n }} entries verified</span></div>
+<div class="stat {{ 'good' if st.encrypted else '' }}"><span>Encrypted files</span><b>{{ st.encrypted }}</b><span>AES-256-GCM, outside web root</span></div>
+<div class="stat"><span>MFA enrolled</span><b>{{ st.users }}/{{ st.users }}</b><span>required for every account</span></div>
+<div class="stat {{ 'bad' if st.denied24 else 'good' }}"><span>Denied events (24 h)</span><b>{{ st.denied24 }}</b><span>{{ st.locked }} account(s) locked now</span></div>
+<div class="stat"><span>Transport</span><b>{{ 'TLS on' if st.tls else 'HTTP' }}</b><span>Malware scan: {{ st.scanner }}</span></div></div>

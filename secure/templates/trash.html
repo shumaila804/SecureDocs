@@ -1,0 +1,7 @@
+{% extends "layout.html" %}{% block body %}
+<h1>Recycle bin</h1><p class="sub">Deleted documents are kept for {{ days }} days, then destroyed. Only managers can destroy one immediately.</p>
+<div class="scroll"><table><tr><th>Title</th><th>Deleted</th><th></th></tr>
+{% for d in docs %}<tr><td>{{ d.title }}</td><td>{{ d.deleted_at }}</td><td class="row-actions">
+<form method="post" action="{{ url_for('docs_restore', doc_id=d.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost sm">Restore</button></form>
+{% if g.user.role == 'manager' %}<form method="post" action="{{ url_for('docs_destroy', doc_id=d.id) }}" data-confirm="Permanently destroy this document? This cannot be undone."><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="danger sm">Destroy now</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">The recycle bin is empty.</td></tr>{% endfor %}</table></div>{% endblock %}

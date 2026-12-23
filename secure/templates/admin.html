@@ -1,0 +1,15 @@
+{% extends "layout.html" %}{% block body %}
+<h1>Accounts &amp; security</h1><p class="sub">Live status of the controls protecting the repository.</p>
+{% include "status.html" %}
+<h2>Accounts</h2>
+<div class="scroll"><table><tr><th>User</th><th>Status</th><th>Role and access</th></tr>
+{% for u in users %}<tr><td><b>{{ u.username }}</b><div class="muted">since {{ u.created_at[:10] }}</div></td><td>{% if u.active %}<span class="badge ok">active</span>{% else %}<span class="badge bad">disabled</span>{% endif %}
+{% if u.locked %}<span class="badge warn">locked</span>
+<form class="inline" method="post" action="{{ url_for('admin_unlock', user_id=u.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost sm">Unlock</button></form>{% endif %}</td>
+<td><form class="inline" method="post" action="{{ url_for('admin_update', user_id=u.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<select name="role" aria-label="Role">{% for r in roles %}<option {{ 'selected' if r == u.role }}>{{ r }}</option>{% endfor %}</select>
+<label class="checks"><input type="checkbox" name="active" {{ 'checked' if u.active }}> active</label><button class="ghost sm">Save</button></form></td></tr>{% endfor %}</table></div>
+<h2>Create an account</h2>
+<form class="card" method="post" action="{{ url_for('admin_create') }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<div class="inline"><div><label>Username</label><input name="username" required></div><div><label>Password</label><input name="password" type="password" required></div>
+<div><label>Role</label><select name="role">{% for r in roles %}<option>{{ r }}</option>{% endfor %}</select></div></div><p><button>Create account</button></p></form>{% endblock %}

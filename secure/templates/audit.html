@@ -1,0 +1,7 @@
+{% extends "layout.html" %}{% block body %}
+<div class="head"><div><h1>Audit log</h1><p class="sub">Each entry is chained to the previous one with SHA-256. Passwords, keys and file contents are never recorded.</p></div>
+<div class="row-actions"><a class="btn ghost" href="{{ url_for('audit_export') }}">Export CSV</a> <form method="post" action="{{ url_for('audit_verify') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button>Verify the chain</button></form></div></div>
+{% include "status.html" %}
+<div class="scroll"><table><tr><th>#</th><th>Time (UTC)</th><th>User</th><th>Action</th><th>Target</th><th>Result</th><th>IP</th></tr>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.ts }}</td><td>{{ r.username or '-' }}</td><td>{{ r.action|replace('_',' ') }}</td><td class="mono">{{ r.target }}</td>
+<td>{% if r.outcome == 'ok' %}<span class="badge ok">ok</span>{% else %}<span class="badge bad">{{ r.outcome }}</span>{% endif %}</td><td>{{ r.ip }}</td></tr>{% endfor %}</table></div>{% endblock %}

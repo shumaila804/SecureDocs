@@ -1,0 +1,11 @@
+{% from "macros.html" import icon %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureDocs (VULNERABLE lab build)</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="vuln"><div class="shell">
+<aside class="side"><div class="brand"><span class="logo">{{ icon('lock') }}</span>SecureDocs</div>
+<nav><a href="{{ url_for('index') }}">{{ icon('docs') }}Documents</a>
+{% if me and me.role == 'admin' %}<a href="{{ url_for('admin') }}">{{ icon('users') }}Accounts</a>{% endif %}
+<a href="{{ url_for('lab') }}">{{ icon('lab') }}Lab guide</a></nav>
+<div class="me"><b>{{ me.name }}</b><span class="badge warn">{{ me.role }}</span><p><a class="btn ghost" href="{{ url_for('logout') }}">Sign out</a></p></div></aside>
+<div class="content"><div class="banner">VULNERABLE LAB BUILD - local use only - never put real data here</div><main>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m|safe }}</div>{% endfor %}{% block body %}{% endblock %}</main></div></div></body></html>

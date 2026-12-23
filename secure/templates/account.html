@@ -1,0 +1,15 @@
+{% extends "layout.html" %}{% block title %}My account - SecureDocs{% endblock %}{% block body %}
+<h1>My account</h1><p class="sub">Signed in as <b>{{ g.user.username }}</b> <span class="badge info">{{ g.user.role }}</span></p>
+<div class="card"><h2>Authenticator app (two-factor sign-in)</h2>
+<p>Scan the QR code with Google Authenticator, Microsoft Authenticator or Aegis so you can sign in without the lab helper. For your safety, enter your password to show it.</p>
+<form class="inline" method="post" action="{{ url_for('account_mfa') }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<div><label for="mp">Password</label><input id="mp" name="password" type="password" required></div><button>Show QR code</button></form></div>
+<div class="card"><h2>New phone or lost your authenticator?</h2>
+<p>Reset it here. Your old codes stop working and you will scan a new QR code at your next sign-in.</p>
+<form class="inline" method="post" action="{{ url_for('account_mfa_reset') }}" data-confirm="Reset your authenticator? You will be signed out."><input type="hidden" name="csrf" value="{{ csrf() }}">
+<div><label for="rp">Password</label><input id="rp" name="password" type="password" required></div><button class="danger">Reset authenticator</button></form></div>
+<div class="card"><h2>Change password</h2>
+<form method="post" action="{{ url_for('account_password') }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<div class="inline"><div><label for="c">Current password</label><input id="c" name="current" type="password" required></div>
+<div><label for="n">New password</label><input id="n" name="new" type="password" required minlength="12" data-meter="meter"></div></div>
+<p>Strength: <span id="meter" class="badge">-</span> <span class="muted">12+ characters, upper and lower case, digit and symbol.</span></p><button>Change password</button></form></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "layout.html" %}{% block body %}
+<h1>Lab guide</h1><p class="sub">The 16 intentional weaknesses in this build. Find each one with ZAP, Burp or by hand, record evidence, then compare with the hardened build.</p>
+<div class="scroll"><table><tr><th>ID</th><th>Weakness</th><th>OWASP</th><th>Where to look</th></tr>
+{% for v in vulns %}<tr><td><span class="badge bad">{{ v[0] }}</span></td><td><b>{{ v[1] }}</b></td><td>{{ v[2] }}</td><td>{{ v[3] }}</td></tr>{% endfor %}</table></div>
+<p class="muted">Full catalogue with fixes: docs/VULNERABILITIES.md</p>{% endblock %}

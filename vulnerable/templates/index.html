@@ -1,0 +1,11 @@
+{% extends "layout.html" %}{% from "macros.html" import chip %}{% block body %}
+<h1>Documents</h1><p class="sub">Every document in the system.</p>
+<form class="card inline" method="get"><div><label>Search</label><input name="q" value="{{ q }}"></div><button>Search</button></form>
+{% if q %}<p>Results for: {{ q|safe }}</p>{% endif %}
+<div class="scroll"><table><tr><th>Document</th><th>Folder</th><th></th></tr>
+{% for d in docs %}<tr><td>{{ chip(d.filename) }}<a href="{{ url_for('doc', doc_id=d.id) }}"><b>{{ d.title|safe }}</b></a><div class="muted">{{ d.description|safe }}</div></td><td>{{ d.folder }}</td>
+<td><a href="{{ url_for('download', doc_id=d.id) }}">Download</a></td></tr>{% else %}<tr><td colspan="3" class="muted">No documents found.</td></tr>{% endfor %}</table></div>
+<details class="card"><summary>Upload a document</summary><form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+<div class="inline"><div><label>Title</label><input name="title"></div><div><label>Folder</label><input name="folder" value="General"></div></div>
+<label>Description</label><input name="description"><label>File</label><input type="file" name="file">
+<input type="hidden" name="filename" value=""><p><button>Upload</button></p></form></details>{% endblock %}

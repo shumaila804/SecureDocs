@@ -1,0 +1,3 @@
+{% extends "auth_base.html" %}{% block panel %}
+<div class="box"><h1>{{ doc.title }}</h1><p class="sub">Shared with you securely. This link expires {{ expires }} (UTC).</p>
+<a class="btn" href="{{ url_for('shared_download', token=token) }}">Download file</a></div>{% endblock %}

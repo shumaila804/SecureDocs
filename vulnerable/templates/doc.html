@@ -1,0 +1,8 @@
+{% extends "layout.html" %}{% from "macros.html" import chip %}{% block body %}
+<h1>{{ chip(d.filename) }}{{ d.title|safe }}</h1><p class="sub">Owner {{ d.owner }} &middot; folder {{ d.folder }}</p><p>{{ d.description|safe }}</p>
+<div class="card"><a class="btn" href="{{ url_for('download', doc_id=d.id) }}">Download</a>
+<a class="btn ghost" href="{{ url_for('share', doc_id=d.id) }}">Create share link</a>
+<a class="btn ghost" href="{{ url_for('unshare', doc_id=d.id) }}">Revoke link</a>
+<a class="btn ghost" href="{{ url_for('delete', doc_id=d.id) }}">Delete</a></div>
+<h2>Versions</h2><table>{% for v in versions %}<tr><td>v{{ v.version_no }}</td><td><a href="{{ url_for('files', name=v.filename) }}">{{ v.filename }}</a></td></tr>{% endfor %}</table>
+<h2>Give access</h2><form class="card inline" method="post" action="{{ url_for('acl', doc_id=d.id) }}"><div><label>Username</label><input name="username"></div><button>Save</button></form>{% endblock %}

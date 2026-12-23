@@ -1,0 +1,42 @@
+{% extends "layout.html" %}{% from "macros.html" import icon, chip %}{% block title %}{{ doc.title }} - SecureDocs{% endblock %}{% block body %}
+{% set cur = versions[0] %}
+<div class="head"><div><p class="muted"><a href="{{ url_for('docs_index') }}">Documents</a> / {{ doc.folder }}</p><h1>{{ chip(cur.orig_name) }}{{ doc.title }}</h1><p class="sub">{{ doc.description }}</p></div>
+<div class="row-actions">{% if perms.download %}<a class="btn" href="{{ url_for('docs_download', doc_id=doc.id) }}">Download</a>{% endif %}
+{% if is_owner %}<form method="post" action="{{ url_for('docs_delete', doc_id=doc.id) }}" data-confirm="Move this document to the recycle bin?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost">Delete</button></form>{% endif %}</div></div>
+<div class="card meta"><div><span>Owner</span>{{ doc.owner }}</div><div><span>Version</span>v{{ doc.current_version }}</div><div><span>Size</span>{{ cur.size|size }}</div>
+<div><span>Protection</span><span class="badge ok">AES-256-GCM</span></div><div><span>Integrity (SHA-256)</span><span class="mono">{{ cur.sha256[:14] }}...</span></div></div>
+
+{% if preview %}<h2>Preview</h2><div class="card">
+{% if preview[0] == 'text' %}<pre class="preview">{{ preview[1] }}</pre><p class="muted">First 3,000 characters. Decrypted for this view only.</p>
+{% else %}<img class="preview-img" src="{{ url_for('docs_preview', doc_id=doc.id) }}" alt="Preview of {{ doc.title }}">{% endif %}</div>{% endif %}
+<h2>Version history</h2>
+<div class="scroll"><table><tr><th>Version</th><th>File</th><th>Size</th><th>Uploaded by</th><th></th></tr>
+{% for v in versions %}<tr><td>v{{ v.version_no }}</td><td>{{ v.orig_name }}</td><td>{{ v.size|size }}</td><td>{{ v.uploader }}<div class="muted">{{ v.created_at }}</div></td>
+<td class="row-actions">{% if perms.download %}<a href="{{ url_for('docs_download', doc_id=doc.id, v=v.version_no) }}">Download</a>{% endif %}</td></tr>{% endfor %}</table></div>
+{% if perms.edit %}<details class="card"><summary>Edit details or upload a new version</summary>
+<form method="post" action="{{ url_for('docs_edit', doc_id=doc.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<div class="inline"><div><label>Title</label><input name="title" value="{{ doc.title }}" maxlength="120"></div><div><label>Folder</label><input name="folder" value="{{ doc.folder }}" maxlength="60"></div></div>
+<label>Description</label><input name="description" value="{{ doc.description }}" maxlength="500"><p><button class="ghost">Save details</button></p></form>
+<form method="post" action="{{ url_for('docs_new_version', doc_id=doc.id) }}" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<div class="drop">Drop the new version here<br><span class="name muted">or choose a file</span><br><input type="file" name="file" required aria-label="New version"></div><p><button>Save new version</button></p></form></details>{% endif %}
+
+{% if is_owner or perms.share %}<h2>Who has access</h2>
+{% if acls %}<div class="scroll"><table><tr><th>User</th><th>Permissions</th><th></th></tr>{% for a in acls %}<tr><td>{{ a.username }}</td>
+<td>{% if a.can_view %}<span class="badge">view</span> {% endif %}{% if a.can_download %}<span class="badge">download</span> {% endif %}{% if a.can_edit %}<span class="badge warn">edit</span> {% endif %}{% if a.can_share %}<span class="badge warn">re-share</span>{% endif %}</td>
+<td class="row-actions"><form method="post" action="{{ url_for('docs_acl_revoke', doc_id=doc.id, user_id=a.user_id) }}" data-confirm="Revoke access for {{ a.username }}?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost sm">Revoke</button></form></td></tr>{% endfor %}</table></div>
+{% else %}<p class="muted">Only you can open this document.</p>{% endif %}
+<form class="card" method="post" action="{{ url_for('docs_acl_grant', doc_id=doc.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<label for="gu">Give access to (username)</label><input id="gu" name="username" required>
+<p class="checks"><label><input type="checkbox" name="can_view" checked> view</label><label><input type="checkbox" name="can_download"> download</label>
+{% if is_owner %}<label><input type="checkbox" name="can_edit"> edit</label><label><input type="checkbox" name="can_share"> re-share</label>{% endif %}</p><button>Save access</button></form>{% endif %}
+
+{% if perms.share %}<h2>Share links for outside recipients</h2>
+<div class="scroll"><table><tr><th>Created</th><th>Expires</th><th>Status</th><th></th></tr>
+{% for s in shares %}<tr><td>{{ s.created_at }}</td><td>{{ s.expires_at }}</td><td>{% if s.revoked %}<span class="badge bad">revoked</span>{% elif s.expires_at < now %}<span class="badge warn">expired</span>{% else %}<span class="badge ok">active</span>{% endif %}</td>
+<td class="row-actions">{% if not s.revoked %}<form method="post" action="{{ url_for('docs_share_revoke', doc_id=doc.id, share_id=s.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost sm">Revoke</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">No links yet.</td></tr>{% endfor %}</table></div>
+<form class="card inline" method="post" action="{{ url_for('docs_share', doc_id=doc.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<div><label for="h">Link lifetime (hours, 1-168)</label><input id="h" name="hours" type="number" min="1" max="168" value="24"></div><button>Create link</button></form>{% endif %}
+
+{% if activity %}<h2>Recent activity</h2><div class="card"><ul class="timeline">{% for a in activity %}<li class="{{ 'denied' if a.outcome == 'denied' }}"><b>{{ a.username or 'external' }}</b> - {{ a.action|replace('_',' ') }} <span class="muted">{{ a.ts }}</span></li>{% endfor %}</ul></div>{% endif %}
+{% endblock %}

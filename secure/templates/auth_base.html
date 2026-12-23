@@ -1,0 +1,9 @@
+{% from "macros.html" import icon %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SecureDocs{% endblock %}</title><link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}"><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="auth"><section class="hero"><span class="logo">{{ icon('lock') }}</span>
+<h1>Confidential documents, encrypted and accounted for.</h1>
+<ul><li>{{ icon('shield') }}Every file encrypted with AES-256-GCM before it touches the disk</li>
+<li>{{ icon('users') }}Access decided per document, denied unless granted</li>
+<li>{{ icon('list') }}Every action recorded in a tamper-evident audit trail</li></ul></section>
+<section class="panel">{% block panel %}{% endblock %}</section></div><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

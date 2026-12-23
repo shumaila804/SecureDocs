@@ -1,0 +1,4 @@
+{% extends "layout.html" %}{% block body %}
+<h1>Your authenticator</h1><p class="sub">Open your authenticator app, choose "Scan a QR code", and point the camera at the screen.</p>
+<div class="card"><div class="qr">{{ qr|safe }}</div><p class="muted">Cannot scan? Add a key manually (time-based):</p><p class="mono">{{ secret }}</p>
+<a class="btn ghost" href="{{ url_for('account_home') }}">Done</a></div>{% endblock %}

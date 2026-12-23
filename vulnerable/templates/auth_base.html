@@ -1,0 +1,7 @@
+{% from "macros.html" import icon %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureDocs (VULNERABLE lab build)</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="vuln"><div class="auth"><section class="hero"><span class="logo">{{ icon('lock') }}</span>
+<h1>The vulnerable build: break it, document it, then fix it.</h1>
+<ul><li>{{ icon('lab') }}16 intentional weaknesses mapped to the OWASP Top 10</li><li>{{ icon('shield') }}Runs on localhost only - never expose it</li><li>{{ icon('list') }}Open the Lab guide after signing in for the full list</li></ul></section>
+<section class="panel">{% block panel %}{% endblock %}</section></div></body></html>

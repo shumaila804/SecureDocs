@@ -1,0 +1,20 @@
+{% extends "auth_base.html" %}{% block panel %}
+{% if enroll %}
+<form method="post"><h1>Set up two-step verification</h1>
+<p class="sub">Step 2 of 2. Do this once - it protects your documents even if your password leaks.</p>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}" role="alert">{{ m }}</div>{% endfor %}{% endwith %}
+<ol class="steps"><li>Install <b>Google Authenticator</b> or <b>Microsoft Authenticator</b> on your phone.</li>
+<li>Choose <b>Scan a QR code</b> and scan this picture.</li></ol>
+<div class="qr">{{ qr|safe }}</div>
+<p class="muted">Cannot scan? Add this key manually (time-based): <span class="mono">{{ secret }}</span></p>
+<ol class="steps" start="3"><li>Type the 6-digit code your app shows now.</li></ol>
+<input type="hidden" name="csrf" value="{{ csrf() }}">
+<label for="c">6-digit code</label><input id="c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" required autofocus>
+<p><button>Finish setup and sign in</button></p></form>
+{% else %}
+<form method="post"><h1>Verification code</h1><p class="sub">Step 2 of 2: open your authenticator app and enter the 6-digit code.</p>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}" role="alert">{{ m }}</div>{% endfor %}{% endwith %}
+<input type="hidden" name="csrf" value="{{ csrf() }}">
+<label for="c">Authenticator code</label><input id="c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" required autofocus>
+<p><button>Sign in</button></p></form>
+{% endif %}{% endblock %}

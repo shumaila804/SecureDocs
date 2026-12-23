@@ -1,0 +1,5 @@
+{% extends "layout.html" %}{% block body %}
+<h1>Accounts</h1><p class="sub">Password hashes are shown on purpose.</p>
+<div class="scroll"><table><tr><th>ID</th><th>User</th><th>Password hash</th><th>Role</th></tr>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td class="mono">{{ u.password }}</td><td>{{ u.role }}
+ &middot; <a href="{{ url_for('admin_role', id=u.id, role='admin') }}">make admin</a> <a href="{{ url_for('admin_role', id=u.id, role='user') }}">make user</a></td></tr>{% endfor %}</table></div>{% endblock %}

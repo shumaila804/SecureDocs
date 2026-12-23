@@ -1,0 +1,5 @@
+{% extends "auth_base.html" %}{% block panel %}
+<form method="post"><h1>Create account</h1><p class="sub">Any password is accepted.</p>
+<label>Username</label><input name="username"><label>Password</label><input name="password" type="password">
+<input type="hidden" name="role" value="user">
+<p><button>Create account</button> <a href="{{ url_for('login') }}">Sign in</a></p></form>{% endblock %}

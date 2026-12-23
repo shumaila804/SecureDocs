@@ -1,0 +1,12 @@
+{% macro icon(n) -%}
+<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+{%- if n == 'docs' %}<path d="M7 3h7l4 4v14H7z M14 3v5h4"/>
+{%- elif n == 'trash' %}<path d="M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13"/>
+{%- elif n == 'users' %}<path d="M9 11a3 3 0 100-6 3 3 0 000 6z M3 20c0-3 3-5 6-5s6 2 6 5 M17 11a3 3 0 000-6 M17 15c2.5.3 4 2 4 5"/>
+{%- elif n == 'shield' %}<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/>
+{%- elif n == 'list' %}<path d="M5 6h14 M5 12h14 M5 18h9"/>
+{%- elif n == 'lab' %}<path d="M9 3h6 M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>
+{%- elif n == 'user' %}<path d="M12 12a4 4 0 100-8 4 4 0 000 8z M4 21c0-4 4-6 8-6s8 2 8 6"/>
+{%- elif n == 'lock' %}<path d="M6 11h12v9H6z M9 11V8a3 3 0 016 0v3"/>{% endif -%}
+</svg>{%- endmacro %}
+{% macro chip(name) %}<span class="chip {{ name|ext }}">{{ name|ext|upper }}</span>{% endmacro %}

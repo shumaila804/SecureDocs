@@ -1,0 +1,21 @@
+{% extends "layout.html" %}{% from "macros.html" import icon, chip %}{% block title %}Documents - SecureDocs{% endblock %}{% block body %}
+<div class="head"><div><h1>Documents</h1><p class="sub">Everything you own or have been given access to.</p></div></div>
+<div class="stats">
+<div class="stat"><span>My documents</span><b>{{ stats.mine }}</b></div>
+<div class="stat"><span>Shared with me</span><b>{{ stats.shared }}</b></div>
+<div class="stat"><span>Encrypted storage</span><b>{{ stats.bytes|size }}</b></div>
+<div class="stat"><span>Active share links</span><b>{{ stats.links }}</b></div></div>
+<form class="card inline" method="get"><div><label for="q">Search</label><input id="q" name="q" value="{{ q }}" maxlength="80" placeholder="Title or description"></div>
+<div><label for="f">Folder</label><select id="f" name="folder"><option value="">All folders</option>{% for f in folders %}<option {{ 'selected' if f == folder }}>{{ f }}</option>{% endfor %}</select></div>
+<button>Search</button></form>
+<div class="scroll"><table><tr><th>Document</th><th>Folder</th><th>Owner</th><th>Version</th><th>Size</th></tr>
+{% for d in docs %}<tr><td>{{ chip(d.fname) }}<a href="{{ url_for('docs_view', doc_id=d.id) }}"><b>{{ d.title }}</b></a><div class="muted">{{ d.description }}</div></td>
+<td>{{ d.folder }}</td><td>{{ d.owner }}{% if d.owner_id == g.user.id %} <span class="badge ok">you</span>{% endif %}</td><td>v{{ d.current_version }}</td><td>{{ d.fsize|size }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Nothing here yet. Upload a document below to get started.</td></tr>{% endfor %}</table></div>
+<details class="card" {{ 'open' if not docs }}><summary>Upload a document</summary>
+<form method="post" action="{{ url_for('docs_upload') }}" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<div class="inline"><div><label for="t">Title</label><input id="t" name="title" required maxlength="120"></div>
+<div><label for="fo">Folder</label><input id="fo" name="folder" value="General" maxlength="60"></div></div>
+<label for="d">Description</label><input id="d" name="description" maxlength="500">
+<div class="drop mt">Drop a file here or choose one<br><span class="name muted">pdf, png, jpg, txt, csv, docx, xlsx - max 10 MB</span><br><input type="file" name="file" required aria-label="File"></div>
+<p><button>Upload and encrypt</button></p></form></details>{% endblock %}
